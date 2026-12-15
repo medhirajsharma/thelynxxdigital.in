@@ -23,8 +23,21 @@
         return /^[6-9]\d{9}$/.test(digits) && !/^(\d)\1{9}$/.test(digits) ? '+91' + digits : '';
     }
 
+    // Tidies the number while typing: digits only, and never longer than a real number.
+    function limitMobile(value) {
+        var digits = value.replace(/\D/g, '');
+        if (/^\s*\+/.test(value)) return '+' + digits.slice(0, digits.indexOf('91') === 0 ? 12 : 15);
+        digits = digits.replace(/^0+/, '');
+        if (digits.indexOf('91') === 0) {
+            // Could be the country code or the start of the number: known once 12 digits are in
+            return digits.length >= 12 ? digits.slice(2, 12) : digits;
+        }
+        return digits.slice(0, 10);
+    }
+
     function mobileError(value) {
         if (!value) return 'Please enter your mobile number.';
+        if (/^[1-5]/.test(value)) return 'Mobile number must start with 6, 7, 8 or 9.';
         return normaliseMobile(value) ? '' : 'Enter a valid 10-digit mobile number.';
     }
 
@@ -57,8 +70,13 @@
             field.input.addEventListener('input', function () {
                 status.textContent = '';
                 if (field.input.name === 'mobile') {
-                    var clean = field.input.value.replace(/[^\d+ -]/g, '');
+                    var clean = limitMobile(field.input.value);
                     if (clean !== field.input.value) field.input.value = clean;
+                    // Indian numbers start with 6-9, so a wrong first digit is an error straight away
+                    if (/^[1-5]/.test(clean)) {
+                        field.validate();
+                        return;
+                    }
                 }
                 // Once an error is showing, clear it as soon as it is fixed
                 if (field.input.classList.contains('is-invalid')) field.validate();
