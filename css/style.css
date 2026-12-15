@@ -627,10 +627,14 @@ h1, h2, h3, h4, h5, h6, .serif {
 @media (max-width: 991.98px) {
     /* Columns are stacked: side dividers no longer separate anything */
     [class*="col-lg-"].border-start { border-left: 0 !important; }
-    .navbar-nav { padding-top: 1rem; }
-    .nav-link { margin: 0; }
-    .nav-link.active { border-bottom: none; color: var(--gold-primary) !important; }
-    .nav-whatsapp { display: inline-block; margin-top: 0.5rem; }
+    /* Mobile menu: sidebar sliding in from the right */
+    .navbar .offcanvas { width: min(300px, 82vw); background-color: var(--bg-darker); border-left: 1px solid var(--border-color); }
+    .offcanvas-header { padding: 1.25rem; border-bottom: 1px solid var(--border-color); }
+    .offcanvas-header .navbar-brand { font-size: 1.2rem; margin: 0; }
+    .offcanvas-body { padding: 0.5rem 1.25rem 1.25rem; }
+    .navbar .nav-link { margin: 0; padding: 0.9rem 0; font-size: 1rem; border-bottom: 1px solid var(--border-color); }
+    .navbar .nav-link.active { color: var(--gold-primary) !important; }
+    .navbar .nav-whatsapp { margin-top: 1.5rem; padding: 0.75rem 1rem; border: none; }
     .journey-title { left: 1.5rem; top: 2rem; }
 }
 @media (max-width: 767.98px) {
