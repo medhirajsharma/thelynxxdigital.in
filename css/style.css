@@ -741,3 +741,12 @@ h1, h2, h3, h4, h5, h6, .serif {
 @media (max-width: 575.98px) {
     .footer-offices { grid-template-columns: 1fr; }
 }
+
+/* Form validation */
+.js-whatsapp-form .custom-form-control, .js-whatsapp-form .btn { min-height: 50px; }
+.js-whatsapp-form .custom-form-control { scroll-margin: 110px 0; } /* clear of the sticky navbar */
+.custom-form-control.is-invalid { border: 1px solid #b3261e; outline: 1px solid #b3261e; }
+.field-error { color: #9c1c14; font-size: 0.85rem; font-weight: 500; }
+.field-error:not(:empty) { margin-top: 0.35rem; }
+.form-status { margin: 0; color: #14532d; font-weight: 500; font-size: 0.9rem; }
+.form-status:empty { display: none; }
