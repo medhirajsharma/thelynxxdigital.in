@@ -716,3 +716,18 @@ h1, h2, h3, h4, h5, h6, .serif {
 .btn-outline-dark-custom:hover { background-color: var(--text-dark); color: var(--text-light); }
 .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.75rem; padding-bottom: 1.25rem; }
 .footer-nav a[aria-current] { color: var(--gold-primary); }
+
+/* =========================================
+   SECOND PROFILE & OFFICES (about.html)
+   ========================================= */
+.profile-row { border-top: 1px solid var(--border-color); }
+.profile-text { font-size: 0.95rem; line-height: 1.6; margin-bottom: 0.75rem; max-width: 560px; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.profile-links a { color: var(--gold-primary); text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
+.profile-links a:hover { text-decoration: underline; }
+
+.offices-section { padding: 4rem 0; scroll-margin-top: 78px; }
+.office-card { display: flex; gap: 1.25rem; height: 100%; padding: 1.5rem; background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; }
+.office-card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+.office-card address { color: #dcdcdc; margin-bottom: 0.75rem; }
+.office-person { font-weight: 600; margin-bottom: 0.35rem; }
