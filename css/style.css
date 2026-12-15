@@ -750,3 +750,8 @@ h1, h2, h3, h4, h5, h6, .serif {
 .field-error:not(:empty) { margin-top: 0.35rem; }
 .form-status { margin: 0; color: #14532d; font-weight: 500; font-size: 0.9rem; }
 .form-status:empty { display: none; }
+
+/* Skill tags in the profile */
+.skill-label { font-family: 'Inter', sans-serif; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; color: var(--gold-primary); margin: 0.5rem 0; }
+.skill-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0 0 0.5rem; }
+.skill-tags li { border: 1px solid rgba(212, 180, 131, 0.45); border-radius: 20px; padding: 0.25rem 0.75rem; font-size: 0.8rem; color: var(--text-light); }
