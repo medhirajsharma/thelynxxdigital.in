@@ -731,3 +731,13 @@ h1, h2, h3, h4, h5, h6, .serif {
 .office-card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
 .office-card address { color: #dcdcdc; margin-bottom: 0.75rem; }
 .office-person { font-weight: 600; margin-bottom: 0.35rem; }
+
+/* Office addresses in the footer */
+.footer-offices { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; padding-bottom: 1.25rem; }
+.footer-offices address { margin: 0; text-align: center; line-height: 1.6; }
+.footer-offices strong { display: block; color: var(--gold-primary); font-size: 0.95rem; }
+.footer-offices span { display: block; }
+.footer-offices + .container { border-top: 1px solid var(--border-color); padding-top: 1.25rem; }
+@media (max-width: 575.98px) {
+    .footer-offices { grid-template-columns: 1fr; }
+}
